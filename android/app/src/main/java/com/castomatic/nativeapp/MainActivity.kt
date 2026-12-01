@@ -12,6 +12,7 @@ import android.net.wifi.p2p.WifiP2pDevice
 import android.net.wifi.p2p.WifiP2pManager
 import android.os.Build
 import android.os.Bundle
+import android.os.ParcelUuid
 import android.provider.Settings
 import android.view.View
 import android.webkit.WebChromeClient
@@ -131,12 +132,15 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<out String>, results: IntArray
+        requestCode: Int,
+        permissions: Array<String>,
+        results: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, results)
-        if (requestCode == permissionRequest) startNearby()
+        if (requestCode == permissionRequest) {
+            startNearby()
+        }
     }
-
     @SuppressLint("MissingPermission")
     private fun startNearby() {
         nearby = NearbyManager(this) { device ->
@@ -237,3 +241,8 @@ private class NearbyManager(
         scanner?.stopScan(callback)
     }
 }
+
+
+
+
+

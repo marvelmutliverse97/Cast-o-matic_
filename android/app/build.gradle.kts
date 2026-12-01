@@ -2,11 +2,9 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
-
 android {
     namespace = "com.castomatic.nativeapp"
     compileSdk = 35
-
     defaultConfig {
         applicationId = "com.castomatic.nativeapp"
         minSdk = 26
@@ -14,25 +12,36 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-
     buildFeatures {
         buildConfig = true
     }
-
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
     buildTypes {
         debug {
-            buildConfigField("String", "WEB_APP_URL", '"http://192.168.1.5:5080"')
+            buildConfigField(
+                "String",
+                "WEB_APP_URL",
+                "\"http://10.30.7.152:5080\""
+            )
         }
         release {
-            buildConfigField("String", "WEB_APP_URL", '"https://cast-o-matic.onrender.com"')
+            buildConfigField(
+                "String",
+                "WEB_APP_URL",
+                "\"https://cast-o-matic.onrender.com\""
+            )
         }
     }
-
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
 }
-
 dependencies {
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
